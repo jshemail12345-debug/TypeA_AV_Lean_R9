@@ -1,0 +1,66 @@
+name: Lean build and kernel audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-audit:
+    name: Build and run R9 audits
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install pinned Lean toolchain, fetch Mathlib cache, and build
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+
+      - name: Run named-declaration axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ci-logs
+          lake env lean -s 131072 -t 0 Audit.lean 2>&1 | tee ci-logs/Audit.log
+
+      - name: Run environment-wide axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean -s 131072 -t 0 AuditEnvironment.lean 2>&1 | tee ci-logs/AuditEnvironment.log
+
+      - name: Audit the eight final theorem declarations
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean -s 131072 -t 0 AuditMain.lean 2>&1 | tee ci-logs/AuditMain.log
+
+      - name: Print and check the final theorem signatures
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean -s 131072 -t 0 CheckMain.lean 2>&1 | tee ci-logs/CheckMain.log
+
+      - name: Upload audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-r9-audit-logs
+          path: ci-logs/
+          if-no-files-found: ignore
+          retention-days: 14
