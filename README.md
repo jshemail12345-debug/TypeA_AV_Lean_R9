@@ -18,7 +18,7 @@ This repository contains the Lean 4.19.0 / Mathlib v4.19.0 source project, the m
 - `AuditEnvironment.lean` — environment-wide audit of safe project constants.
 - `AuditMain.lean` / `CheckMain.lean` — audit and print the eight final theorem signatures.
 - `TypeA_AV.tex` — LaTeX source of the manuscript (at the repository root).
-- `reports/` — R9 coverage, source map, verification instructions, and saved audit/build logs.
+- `reports/` — R9 coverage, source map, verification instructions, and saved audit/build logs. See [the permanent R9 remote verification report](reports/R9_VERIFICATION_REPORT_CN.md).
 - `lakefile.toml`, `lean-toolchain` — pinned project configuration.
 
 ## Toolchain
@@ -50,16 +50,16 @@ A green workflow means the checked-in project builds and the configured Lean aud
 
 ## R9 reported results
 
-According to the included R9 reports and logs:
+The successful remote run [#2](https://github.com/jshemail12345-debug/TypeA_AV_Lean_R9/actions/runs/51728545017), on code commit `dea977ba9803355a4e21f482f9be01cb6b6fe2c3`, confirmed:
 
 - 148 Lean project modules;
-- 5,318 named declarations included in the cumulative audit;
+- 5,318 named declarations audited (5,221 with reported axioms and 97 with none);
 - 9,308 safe project constants included in the environment audit;
-- 8 final theorem declarations audited;
-- no `sorry` and no custom axioms reported;
-- the reported axioms are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
+- all 8 final theorem declarations audited and all 8 signatures printed;
+- only Lean's standard `propext`, `Classical.choice`, and `Quot.sound` appeared in the dependency audit;
+- the build, audit commands, and workflow all completed successfully.
 
-These figures are quoted from the included verification records. Consult the source-map document for all retained source interfaces and theorem premises.
+See [`reports/R9_VERIFICATION_REPORT_CN.md`](reports/R9_VERIFICATION_REPORT_CN.md) for run metadata, exact results, artifact details, and the formalization boundary. These results do not mean that all external VOA, representation-theoretic, analytic, or algebraic-geometric inputs have been rebuilt from first principles; consult `reports/R9_SOURCE_MAP_CN.md`.
 
 ## Manuscript and contact information
 
