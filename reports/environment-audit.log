@@ -1,0 +1,4 @@
+Project modules in kernel environment: 148
+Environment-wide dependency audit: 9308 imported safe project constants; assumptions [propext,
+ Quot.sound,
+ Classical.choice].

@@ -1,0 +1,16 @@
+'AVCheck.ActualMainKernelCertificate.actualPeriodExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AVCheck.ActualMainKernelCertificate.polynomial_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AVCheck.ActualMainKernelCertificate.actual_high_symbol_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AVCheck.ActualMainKernelCertificate.nonadmissible_associated_variety' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AVCheck.ActualMainKernelCertificate.main_all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AVCheck.ActualMainKernelCertificate.nonadmissible_nilpotent_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AVCheck.ActualMainKernelCertificate.all_rational_ds_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AVCheck.ActualMainKernelCertificate.all_rational_principal_ds_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

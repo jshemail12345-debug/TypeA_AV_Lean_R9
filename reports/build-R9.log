@@ -1,0 +1,7 @@
+CertificateR9 PASS
+Root PASS
+R9 aggregate named declarations audit: PASS (242 / 242 new).
+Cumulative explicit declarations audit: PASS (5318 / 5318).
+R9 all-safe-project-constants audit: PASS (9308).
+R8 environment audit recheck: PASS (8907).
+Main theorem audit: PASS (8 / 8).

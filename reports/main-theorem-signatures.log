@@ -1,0 +1,74 @@
+AVCheck.ActualMainKernelCertificate.actualPeriodExistence : AVCheck.ActualPeriodSourceReduction.PeriodExistence
+AVCheck.ActualMainKernelCertificate.polynomial_uniqueness (n m : ℕ) (hm : 1 ≤ m) (hmn : m < n) (c : ℝ) (hc : 0 < c)
+  (hnon : ∀ (z : ℤ), c ≠ ↑z) :
+  Module.Finite ℂ ↥(AVCheck.ActualPolynomialUniquenessDimension.polynomialUniquenessSpace n m ↑c) ∧
+    Module.finrank ℂ ↥(AVCheck.ActualPolynomialUniquenessDimension.polynomialUniquenessSpace n m ↑c) ≤ 1
+AVCheck.ActualMainKernelCertificate.actual_high_symbol_identification (n p q m r : ℕ) (hn : n = m * p + r) (hp : 0 < p)
+  (hq : 0 < q) (hc : p.Coprime q) (hr : 2 ≤ r) (hrp : r < p) (hpn : p < n)
+  (F : AVCheck.ActualHighIdentification.HighSymbolSource n (p - r) ((m + 1) * q) p q)
+  (hMorris : AVCheck.ActualHighIdentification.MorrisHigh p q m r) :
+  ∃ lam,
+    lam ≠ 0 ∧
+      ∀ (T : Module.End ℂ (Fin n → ℂ)),
+        F.covariant.value T = lam • (AVCheck.ActualHighIdentification.circleHighCovariant n p q m r).value T
+AVCheck.ActualMainKernelCertificate.nonadmissible_associated_variety
+  (source : AVCheck.ActualGroupedGeometry.NilpotentDominanceSource ℂ) (n p q : ℕ) (hp : 2 ≤ p) (hpn : p < n)
+  (hq : 0 < q) (hc : p.Coprime q) (AV : Set (Matrix (Fin n) (Fin n) ℂ))
+  (d : AVCheck.ActualPeriodSourceReduction.NonAdmissibleSymbolInput n p q AV) :
+  AV = AVCheck.ActualFinalAssembly.nonAdmissibleOrbit n p q
+AVCheck.ActualMainKernelCertificate.main_all_levels (n : ℕ) (AV : ℂ → Set (Matrix (Fin n) (Fin n) ℂ))
+  (source : AVCheck.ActualGroupedGeometry.NilpotentDominanceSource ℂ)
+  (NF : AVCheck.ActualFinalAssembly.NilpotentJordanSource n)
+  (known : AVCheck.ActualFinalAssembly.KnownActualLevelSource n AV)
+  (nonadm :
+    (z : ℂ) →
+      (p q : ℕ) →
+        2 ≤ p →
+          p < n →
+            AVCheck.Levels.NormalizedShift z p q →
+              AVCheck.ActualPeriodSourceReduction.NonAdmissibleSymbolInput n p q (AV z))
+  (z : ℂ) :
+  AV z =
+    AVCheck.Certificate.branchPrediction AVCheck.ActualMatrixCertificate.traceZeroMatrices
+      (AVCheck.ActualFinalAssembly.nilpotentCone n) (AVCheck.ActualFinalAssembly.admissibleOrbit n)
+      (AVCheck.ActualFinalAssembly.nonAdmissibleOrbit n) (AVCheck.Levels.branchOf n z)
+AVCheck.ActualMainKernelCertificate.nonadmissible_nilpotent_intersection
+  (source : AVCheck.ActualGroupedGeometry.NilpotentDominanceSource ℂ) (n p q : ℕ)
+  (NF : AVCheck.ActualFinalAssembly.NilpotentJordanSource n) (hp : 2 ≤ p) (hpn : p < n) (hq : 0 < q) (hc : p.Coprime q)
+  (AV : Set (Matrix (Fin n) (Fin n) ℂ)) (d : AVCheck.ActualPeriodSourceReduction.NonAdmissibleSymbolInput n p q AV)
+  (ht : (AVCheck.Geometry.mergedOrbitRows p (n % p) q (n / p)).sum = n) :
+  AV ∩ AVCheck.ActualFinalAssembly.nilpotentCone n =
+    AVCheck.ActualDegeneration.polynomialClosure
+      (AVCheck.ActualGroupedGeometry.matrixOrbit
+        (AVCheck.ActualGroupedGeometry.partitionJordanOn (AVCheck.Geometry.mergedOrbitRows p (n % p) q (n / p)) n ht 0))
+AVCheck.ActualMainKernelCertificate.all_rational_ds_nonzero
+  (source : AVCheck.ActualGroupedGeometry.NilpotentDominanceSource ℂ) (n : ℕ) (hn : 2 ≤ n)
+  (AV : ℂ → Set (Matrix (Fin n) (Fin n) ℂ)) (known : AVCheck.ActualFinalAssembly.KnownActualLevelSource n AV)
+  (nonadm :
+    (z : ℂ) →
+      (p q : ℕ) →
+        2 ≤ p →
+          p < n →
+            AVCheck.Levels.NormalizedShift z p q →
+              AVCheck.ActualPeriodSourceReduction.NonAdmissibleSymbolInput n p q (AV z))
+  (z : ℂ) (p q : ℕ) (hp : 0 < p) (hshift : AVCheck.Levels.NormalizedShift z p q) (rows : List ℕ)
+  (hs : AVCheck.Geometry.descending rows) (ht : rows.sum = n) (A : Matrix (Fin n) (Fin n) ℂ)
+  (hA : A ∈ AVCheck.ActualGroupedGeometry.matrixOrbit (AVCheck.ActualGroupedGeometry.partitionJordanOn rows n ht 0))
+  (DSnonzero : Prop) (arakawa : DSnonzero ↔ A ∈ AV z) :
+  DSnonzero ↔
+    ∀ (j : ℕ),
+      AVCheck.Geometry.rowPrefix rows j ≤
+        AVCheck.Geometry.rowPrefix (AVCheck.Geometry.mergedOrbitRows p (n % p) q (n / p)) j
+AVCheck.ActualMainKernelCertificate.all_rational_principal_ds_nonzero
+  (source : AVCheck.ActualGroupedGeometry.NilpotentDominanceSource ℂ) (n : ℕ) (hn : 2 ≤ n)
+  (AV : ℂ → Set (Matrix (Fin n) (Fin n) ℂ)) (known : AVCheck.ActualFinalAssembly.KnownActualLevelSource n AV)
+  (nonadm :
+    (z : ℂ) →
+      (p q : ℕ) →
+        2 ≤ p →
+          p < n →
+            AVCheck.Levels.NormalizedShift z p q →
+              AVCheck.ActualPeriodSourceReduction.NonAdmissibleSymbolInput n p q (AV z))
+  (z : ℂ) (p q : ℕ) (hp : 0 < p) (hshift : AVCheck.Levels.NormalizedShift z p q) (A : Matrix (Fin n) (Fin n) ℂ)
+  (hA : A ∈ AVCheck.ActualGroupedGeometry.matrixOrbit (AVCheck.ActualGroupedGeometry.partitionJordanOn [n] n ⋯ 0))
+  (DSnonzero : Prop) (arakawa : DSnonzero ↔ A ∈ AV z) : DSnonzero ↔ min p n ≤ q
