@@ -1,0 +1,742 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=5.5in,textheight=8.30in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,tikz}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Ocal}{\mathbb O}
+\newcommand{\Dcal}{\mathscr D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\title[Associated varieties in type A]{Associated Varieties of Simple Affine Vertex Algebras in Type A at All Levels}
+\author{Sihai Jin}
+\address{School of Mathematics, Sichuan University, Chengdu, China}
+\email{2294169612@qq.com}
+\subjclass[2020]{17B69, 17B67, 20F36}
+\keywords{Affine vertex algebras, associated varieties, rational Cherednik algebras, Casimir connection, Jordan classes}
+\begin{document}
+\begin{abstract}
+Let $k=-n+p/q$, where $p,q$ are relatively prime positive integers, $2\le p<n$, and $n=mp+r$ with $0\le r<p$. Using the classification of maximal ideals in type $A$ by the author in earlier work, we establish the formula for the associated variety of $L_k(\mathfrak{sl}_n)$ predicted by Shan--Yan--Zhao. It is the closure of the decomposition class with Levi block sizes $p,\ldots,p,r$ (omitting the last block if $r=0$), and with the nilpotent orbit on each Levi block corresponding to the largest partition in the dominance order whose parts are at most $q$. The proof uses the radial Casimir equation, the polynomial representation of the rational Cherednik algebra, and an integral construction of symmetric-power covariants. A direct contour-deformation argument gives uniqueness up to scale for the relevant equivariant polynomial solutions at every positive nonintegral parameter. Together with the known cases, the formula yields a classification at all levels and determines dimensions, intersections with the nilpotent cone and the nonvanishing of quantum Drinfeld--Sokolov reduction.
+\end{abstract}
+\maketitle
+\section{Introduction}
+\subsection{Background}
+Let $V^k(\mathfrak g)$ be the universal affine vertex algebra of a complex simple Lie algebra $\mathfrak g$, and $L_k(\mathfrak g)$ its simple graded quotient. Write $R_V=V/C_2(V)$, where $C_2(V)=\operatorname{span}_{\C}\{a_{(-2)}b:a,b\in V\}$. We consider the reduced associated variety $X_V=\operatorname{Specm}R_V$. The identification $R_{V^k(\mathfrak g)}\cong S(\mathfrak g)$ realizes $X_{L_k(\mathfrak g)}$ as a conical adjoint-invariant Poisson subvariety of $\mathfrak g^*\cong\mathfrak g$.
+
+Arakawa determined the associated varieties at admissible levels and related quantum Drinfeld--Sokolov reduction to Slodowy slices \cite{Arakawa2015}. At non-admissible levels, associated varieties may contain nonzero semisimple elements and may arise as closures of decomposition classes \cite{AM2017,AM2020}. Previous type $A$ cases include $\mathfrak{sl}_3$ \cite{JS2025} and $\mathfrak{sl}_4$ at $k=-5/2$ \cite[Theorem~5.1]{Fasquel2022}. Shan--Yan--Zhao predict the varieties first at integer levels \cite{SYZ2025}, then at rational levels in simply-laced type using covering duality \cite[Conjecture~1.0.2]{SYZ2026}. We consider their type $A$ prediction for arbitrary denominators. The classification of quasi-lisse levels \cite{ADS2026} and the classification of maximal ideals in type $A$ \cite{Jin2026} supply related but distinct information.
+
+\subsection{The classification}
+From now on let $\mathfrak g=\slie_n(\C)$, $n\geq2$, with dual Coxeter number $n$. Write $\N$ for its nilpotent cone. For a partition $\lambda$ of $n$, let $\Ocal_\lambda$ denote the nilpotent orbit of Jordan type $\lambda$. For integers $h\geq0$ and $q\geq1$, put
+\[
+ \nu_h(q)=\bigl(q^{\lfloor h/q\rfloor},\, h-q\lfloor h/q\rfloor\bigr),
+\]
+where a zero part is omitted and $\nu_0(q)$ is the empty partition. Thus $\nu_h(q)$ is the largest partition of $h$, in the dominance order, all of whose parts are at most $q$.
+
+Suppose $k=-n+p/q$, with relatively prime positive integers $p,q$ and $2\leq p<n$. Write $n=mp+r$, $0\leq r<p$, and let $\delta=1$ if $r>0$ and $\delta=0$ otherwise. Set $\Dcal_{m,p,r,q}$ equal to the set of trace-zero matrices conjugate to a block diagonal matrix of the form
+\[
+ \operatorname{diag}\bigl(t_1 I_p+J_1,\ldots,t_m I_p+J_m,
+                  \ bI_r+J_0\bigr).
+\]
+Here the last block is omitted when $r=0$, the eigenvalues $t_1,\ldots,t_m$ and (when present) $b$ are pairwise distinct, and
+\[
+ \operatorname{JType}(J_i)=\nu_p(q),\qquad
+ \operatorname{JType}(J_0)=\nu_r(q),\qquad
+ p\sum_{i=1}^m t_i+rb=0.
+\]
+In the last equation the term $rb$ is omitted if $r=0$. Equivalently, $\Dcal_{m,p,r,q}$ is the decomposition class associated with the Levi subalgebra
+\[
+ \mathfrak l=\mathfrak s\bigl(\mathfrak{gl}_p^{\oplus m}\oplus\mathfrak{gl}_r\bigr)
+\]
+and the indicated nilpotent orbit in $\mathfrak l$, with the convention that the factor of size zero is absent.
+
+\begin{theorem}[Classification at all levels]\label{thm:main}
+Let $n\geq2$ and $k\in\C$. In the last case below we use the singular-vector generation theorem of \cite[Theorem~1.1 and Corollary~1.3]{Jin2026}, recalled as Theorem~\ref{thm:generators}. Then the associated variety of $L_k(\slie_n)$ is given by
+\[
+X_{L_k(\slie_n)}=
+\begin{cases}
+ \slie_n, & k+n\notin\Q_{\geq0},\\[2pt]
+ \N, & k=-n,\\[2pt]
+ \slie_n, & k+n=1/q,\quad q\in\Z_{>0},\\[2pt]
+ \overline{\Ocal_{\nu_n(q)}}, & k+n=p/q,\quad p\geq n,\\[2pt]
+ \overline{\Dcal_{m,p,r,q}}, & k+n=p/q,\quad 2\leq p<n.
+\end{cases}
+\]
+All positive rational numbers in this statement are written in lowest terms, and in the last case $n=mp+r$, $0\leq r<p$.
+\end{theorem}
+
+Proposition~\ref{prop:known-levels} recalls the first four cases. The last case is new. Proposition~\ref{prop:syz-comparison} identifies the formula with the type $A$ prediction of \cite{SYZ2026}.
+
+\subsection{Geometric consequences}
+We add partitions componentwise, padding by zeros. Write $\lambda'$ for the conjugate partition.
+
+\begin{corollary}[Geometry]\label{cor:geometry}
+The associated variety $X_{L_k(\slie_n)}$ is irreducible at every level. If $k=-n+p/q$ with $2\leq p<n$, $(p,q)=1$, and $n=mp+r$, then
+\begin{align*}
+ \dim X_{L_k(\slie_n)}
+ &=n^2-m\sum_j\bigl(\nu_p(q)'_j\bigr)^2
+       -\sum_j\bigl(\nu_r(q)'_j\bigr)^2+m+\delta-1,\\
+ X_{L_k(\slie_n)}\cap\N
+ &=\overline{\Ocal_{m\nu_p(q)+\nu_r(q)}}.
+\end{align*}
+\end{corollary}
+
+For a nilpotent element $f\in\Ocal_\mu$, let $H^0_{DS,f}$ denote quantum Drinfeld--Sokolov reduction. The associated-variety theorem for reduction \cite{Arakawa2015} gives a further consequence.
+\begin{corollary}[Nonvanishing of reduction]\label{cor:ds}
+For $k=-n+p/q$ with $2\le p<n$, $(p,q)=1$ and $n=mp+r$,
+\[
+ H^0_{DS,f}(L_k(\slie_n))\ne0
+ \quad\Longleftrightarrow\quad
+ \mu\preceq m\nu_p(q)+\nu_r(q),
+\]
+where $\preceq$ denotes dominance order.
+\end{corollary}
+This statement concerns the reduction of the simple affine vertex algebra itself, without assuming that the resulting vertex algebra is simple. The classification also recovers the type $A$ noncritical quasi-lisse criterion of \cite{ADS2026}, since the non-admissible decomposition classes above have a positive-dimensional space of eigenvalue parameters.
+
+\subsection{Method of proof}
+
+The proof uses two vanishing criteria for equivariant polynomial maps evaluated on matrices in Jordan normal form. The first concerns the small representations in Theorem~\ref{thm:generators}. Their diagonal coordinates generate an ideal in the polynomial representation of the rational Cherednik algebra, and evaluating this ideal on a single alternating tensor gives both the rank bounds and the vanishing on the prescribed blocks (Section~\ref{sec:small-geometry}). When $r\ge2$, a symmetric-power symbol imposes two additional conditions. A two-eigenvalue evaluation forces the residual multiplicity to be concentrated at a single eigenvalue, and one matrix coefficient controls the largest Jordan block there (Section~\ref{sec:symmetric-symbol}). We combine the criteria by a degeneration in which eigenvalues coalesce in Section~\ref{sec:common-locus}.
+
+Both criteria follow from the radial equation of \cite{ADS2026}. The symmetric-power calculation uses a circular integral and the Morris formula. The required uniqueness theorem is proved in Appendix~\ref{sec:polynomial-solutions} by integrating the same kernel on arcs from one of the punctures. The cases $r=0,1$ require only the first criterion.
+
+\section{Singular Vectors and the Radial System}\label{sec:radial}
+\subsection{Singular generators and their symbols}\label{subsec:generators}
+Write $V=\C^n$, $\mathfrak g=\slie(V)$, and normalize the invariant form by $(A\mid B)=\operatorname{tr}(AB)$. For $A\in\mathfrak g$ let $A(j)=A\otimes t^j$ denote the current mode. Thus
+\begin{equation}\label{eq:current-bracket}
+ [A(i),B(j)]=[A,B](i+j)+i\delta_{i+j,0}k(A\mid B).
+\end{equation}
+We write $\pi:V^k(\mathfrak g)\to S(\mathfrak g)$ for the $C_2$-projection. Under the trace identification of $\mathfrak g$ with its dual, $A(-1)\mathbf{1}$ maps to the linear function $X\mapsto\operatorname{tr}(AX)$. Throughout this section $k\ne-n$.
+
+Let $W_\nu$ denote the irreducible horizontal module of highest weight $\nu$, and let $W_\nu[d]$ denote such a module in degree $d$. Let $\omega_1,\ldots,\omega_{n-1}$ be the fundamental weights and $\theta=\omega_1+\omega_{n-1}$. We use the following result on generation of the maximal ideal at non-admissible levels.
+
+\begin{theorem}[{Jin, \cite[Theorem~1.1 and Corollary~1.3]{Jin2026}}]\label{thm:generators}
+Suppose $k=-n+p/q$, where $2\le p<n$, $p,q$ are relatively prime positive integers and $n=mp+r$, $0\le r<p$. The maximal proper graded ideal $N_k$ is generated by homogeneous affine singular highest-weight vectors with the following weights and degrees. Each applicable row gives one generator.
+\[
+\begin{array}{c|l|c}
+\text{Condition}&\text{Horizontal highest weight}&\text{Degree}\\ \hline
+0\le r\le p-2&\omega_{r+1}+\omega_{n-r-1}&m(r+1)q\\
+2\le r\le p-1&(p-r+1)\theta&(m+1)(p-r+1)q\\
+r=p-1&\omega_1+\omega_{p-1}+\omega_{n-p}&(n-p+2)q\\
+r=p-1&\omega_p+\omega_{n-p+1}+\omega_{n-1}&(n-p+2)q
+\end{array}
+\]
+For $n=3$, $p=2$, the last two rows give $3\omega_1$ and $3\omega_2$, both in degree $3q$.
+\end{theorem}
+
+For each singular generator $v_\nu$, let $U_\nu=U(\mathfrak g)v_\nu$ be its horizontal module. All positive current modes annihilate $U_\nu$ by commutation with the horizontal action. The current-generated submodule of $v_\nu$ is consequently $U(\mathfrak u_-)U_\nu$, where $\mathfrak u_-=t^{-1}\mathfrak g[t^{-1}]$. A current submodule of the universal affine vertex algebra is a vertex-algebra ideal, since the current fields generate the vertex algebra (their iterated normally ordered products and derivatives generate all state fields). In particular, generation by the singular vectors gives
+\begin{equation}\label{eq:pbw-ideal}
+ N_k=\sum_\nu U(\mathfrak u_-)U_\nu.
+\end{equation}
+
+\begin{proposition}\label{prop:ideal-symbols}
+The defining ideal of the $C_2$-algebra of $L_k(\mathfrak g)$ inside $S(\mathfrak g)$ is
+\[
+ I_k=\sum_\nu S(\mathfrak g)\pi(U_\nu).
+\]
+In particular, $X_{L_k(\mathfrak g)}$ is the common zero locus of the polynomials in all the spaces $\pi(U_\nu)$.
+\end{proposition}
+\begin{proof}
+The $C_2$-projection of a PBW monomial containing a mode $A(-j)$ with $j\ge2$ vanishes. Indeed, such a mode can be moved to the left using \eqref{eq:current-bracket}. Commutators still contain a mode of index at most $-2$. A leftmost mode of index at most $-2$ maps to zero by the translation identity and the definition of $C_2$. For $j=1$, multiplication by $A(-1)$ induces multiplication by $\pi(A(-1)\mathbf{1})$ on $S(\mathfrak g)$. Thus \eqref{eq:pbw-ideal} gives the asserted image of $N_k$. The quotient map of vertex algebras induces $R_{L_k}\cong S(\mathfrak g)/\pi(N_k)$, proving the assertion. No radicality of $I_k$ is used.
+\end{proof}
+
+The nonvanishing theorem of Arakawa--Jiang--Moreau \cite[Theorem~1.2]{AJM2021} states that the $C_2$-image of a nonzero affine singular vector at a noncritical level is nonzero. Since $\pi$ is a homomorphism of $\mathfrak g$-modules and $U_\nu$ is irreducible, its restriction to $U_\nu$ is injective. In particular, each generator of degree $d$ supplies a nonzero copy of $W_\nu$ inside $S^d(\mathfrak g)$.
+
+\subsection{Equivariant polynomial maps}\label{subsec:covariants}
+For such a horizontal module $U=U_\nu$, put $E=U^*$ and denote its Lie algebra action by $\rho$. Define the equivariant polynomial map associated with the $C_2$-symbols
+\begin{equation}\label{eq:symbol-map}
+ F:\mathfrak g\longrightarrow E,\qquad
+ \langle F(X),w\rangle=\pi(w)(X)\quad (w\in U).
+\end{equation}
+The map $F$ is equivariant for $G=SL_n(\C)$ and homogeneous of degree $d$. We extend it to $\mathfrak{gl}_n$ by $F(X)=F(X-n^{-1}\operatorname{tr}(X)I)$, and extend $\rho$ by letting the scalar matrices act trivially. The resulting map is $GL_n(\C)$-equivariant and translation invariant in the scalar direction. Here the group action on $E$ may equivalently be obtained from the conjugation action on its realization in the polynomial ring. The scalar center acts trivially.
+
+For $X=\operatorname{diag}(x_1,\ldots,x_n)$ set
+\[
+ f(x)=F(X)\in E[0],\qquad
+ \mathfrak h_{\rm reg}=\{x\in\C^n:x_i\ne x_j\ (i\ne j)\}.
+\]
+The inclusion in the zero-weight space follows from equivariance under the diagonal torus. The normalizer of the torus induces the Weyl group action, and $f(\sigma x)=\sigma f(x)$ for $\sigma\in\mathfrak S_n$. Restriction to the diagonal is injective on equivariant polynomial maps since the conjugates of the regular diagonal matrices form a Zariski dense subset of $\mathfrak{gl}_n$. In particular, $f\ne0$ whenever $F\ne0$.
+
+\subsection{The radial differential equations}\label{subsec:radial-equations}
+For $i\ne j$ define
+\begin{equation}\label{eq:Tij}
+ T_{ij}=\rho(E_{ij})\rho(E_{ji})\big|_{E[0]}.
+\end{equation}
+This is an endomorphism of $E[0]$, and $T_{ij}=T_{ji}$ since their difference is $\rho(E_{ii}-E_{jj})|_{E[0]}=0$.
+
+% The general Casimir identity is due here to the prior work cited below.
+\begin{proposition}[{Radial equations, cf. \cite[Lemma~2.1]{ADS2026}}]\label{prop:radial}
+With the above normalizations, the restriction of a singular-vector symbol satisfies on $\mathfrak h_{\rm reg}$
+\begin{equation}\label{eq:radial}
+ \partial_i f=\frac1{k+n}\sum_{j\ne i}\frac{T_{ij}f}{x_i-x_j},\qquad 1\le i\le n.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $h=\operatorname{diag}(h_i)$ be traceless and $\partial_h=\sum h_i\partial_i$. At diagonal $X$ the equation $h(1)w=0$, for $w\in U$, gives
+\[
+ 0=k\partial_h f+\sum_{i<j}(h_i-h_j)(x_i-x_j)d^2F_X(E_{ij},E_{ji}).
+\]
+Indeed, in a PBW lift only products of $(-1)$-modes need be retained. The only possible contribution from a mode of lower index replaces $A(-2)$ by $[h,A](-1)$, which evaluates to zero since $[X,h]=0$. Symmetrize the remaining products. The central term gives the first derivative, and commuting a zero mode past a second factor replaces each unordered pair $A,B$ by
+$\frac12([[h,A],B]+[[h,B],A])$.
+In a Cartan and root basis only opposite roots contribute to the trace pairing with $X$, giving the displayed Hessian term.
+
+Infinitesimal equivariance gives, for all $A\in\mathfrak{gl}_n$,
+\[
+ dF_X([A,X])=\rho(A)F(X).
+\]
+At a regular diagonal matrix this implies
+\[
+ dF_X(E_{ij})=-\frac{\rho(E_{ij})f}{x_i-x_j}.
+\]
+Differentiate the infinitesimal equivariance identity for $A=E_{ij}$ in the direction $E_{ji}$. Since $[E_{ij},X]=(x_j-x_i)E_{ij}$ and $[E_{ij},E_{ji}]=E_{ii}-E_{jj}$, we obtain
+\begin{equation}\label{eq:mixed-hessian}
+ (x_i-x_j)d^2F_X(E_{ij},E_{ji})
+ = (\partial_i-\partial_j)f-\frac{T_{ij}f}{x_i-x_j}.
+\end{equation}
+
+Substitution and $\sum_{i<j}(h_i-h_j)(\partial_i-\partial_j)=n\partial_h$ yield the stated equations in traceless directions. Both sides sum to zero over $i$, by translation invariance and $T_{ij}=T_{ji}$, respectively.
+\end{proof}
+
+In the range of Theorem~\ref{thm:generators} put $c=(k+n)^{-1}=q/p$.
+
+Let $\varrho$ be the half sum of positive roots, and normalize the weight form so that a root has squared length $2$. If the target $E$ has highest weight $\lambda$, summing \eqref{eq:radial} after multiplication by $x_i$ gives
+\begin{equation}\label{eq:euler}
+ \sum_i x_i\partial_i f=c\sum_{i<j}T_{ij}f
+   =\frac{c}{2}(\lambda,\lambda+2\varrho)f.
+\end{equation}
+The last equality follows from the quadratic Casimir, whose diagonal summands vanish on zero weight and whose opposite-root summands agree there in both orders. Thus a nonzero homogeneous solution has the degree prescribed by the Casimir. For $\lambda=s\theta$ it is $cs(n+s-1)$, in agreement with the degree of the second row of Theorem~\ref{thm:generators} when $s=p-r+1$.
+
+\section{Small Representations and Alternating Tensors}\label{sec:small-geometry}
+Throughout the proof of the new case write $n=mp+r$, $2\le p<n$, $0\le r<p$, and $c=q/p$ in lowest terms. We refer to the target representations in the first, third and fourth rows of Theorem~\ref{thm:generators} as small representations. Write $Z_{\rm sm}$ for the common zero set of the corresponding maps on $\mathfrak{gl}_n$. For each eigenvalue $u$ of $X$ put
+\[
+  V_u=\ker(X-uI)^n,\quad n_u=\dim V_u=pa_u+d_u,\quad
+  0\le d_u<p,\quad N_u=(X-uI)|_{V_u}.
+\]
+\begin{proposition}[Vanishing of small-representation symbols]\label{prop:small}
+If $X\in Z_{\rm sm}$, then
+\begin{equation}\label{eq:small-locus}
+ \sum_u a_u=m,\qquad \operatorname{rank}N_u^{qa_u}\le d_u\quad\text{for all }u.
+\end{equation}
+Moreover, $Z_{\rm sm}$ contains every direct sum of $m$ blocks $u_i I_p+Y_i$ with $Y_i^q=0$ and an arbitrary block of size $r$, omitted if $r=0$.
+\end{proposition}
+
+\subsection{The ideal of diagonal restrictions}
+For the dual mixed target we may replace $F(X)$ by $F(X^{\mathsf t})$ and twist the target action by $g\mapsto g^{-\mathsf t}$. This preserves the zero set since $X$ is similar to its transpose. It leaves the diagonal polynomials unchanged and interchanges $T_{ij}$ and $T_{ji}$, which agree on zero weight. Thus for each small target $E$ the determinant twist $E\otimes\det V$ can be taken to be a polynomial representation of degree $n$. Its partition and the transpose are
+\[
+\begin{array}{c|c|c}
+ &\lambda&\lambda'\\ \hline
+ r\le p-2 &(2^{r+1},1^{n-2r-2})&(mp-1,r+1)\\
+ r=p-1 &(3,2^{p-2},1^{n-2p+1})&(mp-1,p-1,1).
+\end{array}
+\]
+Indeed these are the weights in Theorem~\ref{thm:generators} with one added to each coordinate after taking the indicated choice of dual. By Schur--Weyl duality the multilinear weight of the twist is the Specht module of shape $\lambda$ (the multilinear tensors form the regular bimodule). Hence $E[0]$ has shape $\lambda'$ after untwisting.
+
+Every weight of $E$ has all coordinates at least $-1$, so twice a root is absent. In the root $\mathfrak{sl}_2$ strings through zero only highest weights $0,2$ can occur. On their zero-weight lines $T_{ij}$ has eigenvalues $0,2$ and $s_{ij}$ has eigenvalues $1,-1$. Thus $T_{ij}=1-s_{ij}$ on $E[0]$. By equivariance and \eqref{eq:radial}, the diagonal coordinates are singular for
+\[
+ \mathcal D_i=\partial_i-c\sum_{j\ne i}\frac{1-s_{ij}}{x_i-x_j}
+ \quad\text{on }A=\C[x_1,\dots,x_n].
+\]
+
+Let $I$ be the ideal generated by the diagonal coordinates of any one of these symbols. They span a nonzero copy of the irreducible Specht module just computed, by nonvanishing and diagonal restriction. The Cherednik PBW decomposition shows that $I$ is a submodule with this lowest space. By \cite[Theorem~5.10 and Lemma~5.13]{ES2009} the proper nonzero submodules form a chain indexed by $1\le j\le m$ with first row $jp-1$ in the lowest type. Thus $I=I_c^m$ for each symbol.
+
+We use the ideal description in \cite[Notation~2.4 and Theorem~2.6]{BGS}. In their notation this is $I_{m,q,p}$, with $m$ clusters of size $p$. For every $p$-subset $B$ put
+\[
+ P_B(T)=[z^q]\frac{\prod_{i\in B}(1-zx_i)^c}{1-zT},\qquad
+ J_B=(P_B(x_i):i\in B).
+\]
+Then, with $\mathcal B$ running over collections of $m$ disjoint $p$-subsets,
+\begin{equation}\label{eq:local-intersection}
+ I=\bigcap_{\mathcal B}J_{\mathcal B},\qquad J_{\mathcal B}=\sum_{B\in\mathcal B}J_B .
+\end{equation}
+In this formula $J_B$ extends the unique nonzero proper submodule in the centered block variables. Its centered quotient is supported at the origin. To check this normalization, write $P_i=P_B(x_i)$. For $i\ne j$ in $B$, partial fractions give $\partial_jP_i=c(P_i-P_j)/(x_j-x_i)$. Simultaneous translation by $t$ replaces the generating series by $(1-zt)^{q-1}$ times the old series at $z/(1-zt)$, leaving the coefficient of $z^q$ unchanged. Thus the remaining Dunkl equation follows by summing derivatives. At $x_i=1$ with all other variables zero, $P_i=(-1)^q\binom{c-1}{q}\ne0$. The generated submodule is proper by positive degree and singularity, so the $p$-variable case of the classification applies. In particular the radical of $J_B$ cuts out equality of the coordinates in $B$.
+
+For the generic transverse length, observe that $\sum_{i\in B}P_i=0$ by taking $[z^q]$ of $pH-c^{-1}zH'$ for $H=\prod_{i\in B}(1-zx_i)^c$. In $p-1$ centered variables the remaining $p-1$ degree-$q$ generators form a homogeneous system of parameters, hence a regular sequence. The quotient has length $q^{p-1}$. At a generic point of a component only one block choice survives, so the tensor product has length $q^{m(p-1)}$.
+
+\subsection{Evaluation on an alternating tensor}
+Write $X^{(i)}$ for $X$ acting on the $i$th tensor factor and $P[X]=P(X^{(1)},\ldots,X^{(n)})$. Fix a basis and take
+\[
+ \Omega=\sum_{\sigma\in\mathfrak S_n}\operatorname{sgn}(\sigma)
+ e_{\sigma(1)}\otimes\cdots\otimes e_{\sigma(n)}.
+\]
+Embed $E$ in $\operatorname{Hom}(\det V,V^{\otimes n})$ using the determinant twist above. Evaluate on the basis volume element $\omega=e_1\wedge\cdots\wedge e_n$. If $P(x)$ is the coefficient of $e_1\otimes\cdots\otimes e_n$ in $f(x)\omega$, then
+\begin{equation}\label{eq:alt}
+ F(X)\omega=P[X]\Omega,\qquad
+ F(X)=0\ \Longleftrightarrow\ I[X]\Omega=0.
+\end{equation}
+Indeed, on the diagonal only multilinear tensors occur, and permutation equivariance gives their coefficients as signed permutations of $P$. This proves the first identity there, hence everywhere by equivariance and density. These coefficients generate $I$ because the embedding is injective. Permuting tensor factors sends $\Omega$ to its signed multiple, so $P[X]\Omega=0$ implies the same for all permutations of $P$ and then for their ideal. This proves the equivalence.
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+For necessity take a Jordan basis and assign a set of tensor factors to each chain $R$ of length $l_R$ and eigenvalue $u_R$, using $l_R$ factors. Project the tensor product onto this assignment. This projection along the other chain assignments commutes with every $P[X]$ and sends $\Omega$ to a signed product $\Omega_*$ of the chain alternants. On this summand each $X^{(i)}$ is its assigned eigenvalue plus a nilpotent. Hence any polynomial nonzero at the list of eigenvalues acts invertibly, and the localized ideal $I$ still annihilates $\Omega_*$. In particular the list lies in the zero locus of $I$. By \eqref{eq:local-intersection} this means $\sum a_u=m$, since at most $m$ disjoint $p$-tuples fit. Only choices of blocks within groups of equal eigenvalues survive localization, necessarily using $a_u$ blocks at $u$.
+
+Suppose $\sum_{R:u_R=u}(l_R-qa_u)_+>d_u$. If each block at $u$ contained at most $q$ tensor factors of each chain, more than $d_u$ factors would be left over. Thus every surviving choice has a block containing $q+1$ factors assigned to one chain. Their Vandermonde vanishes modulo $J_B$, since these coordinates satisfy the same monic degree-$q$ polynomial $P_B(T)$, making the last column dependent on the preceding ones. Therefore
+\[
+ \Delta=\prod_R\prod_{i<j\ \mathrm{in}\ R}(x_j-x_i)
+\]
+belongs to the localized intersection and $\Delta[X]\Omega_*=0$. Yet on a chain $v_1,\ldots,v_l$ with $Nv_i=v_{i-1}$ and $v_0=0$, its Vandermonde acts on the chain alternant by
+\[
+ \det\big((N^{(i)})^{j-1}\big)_{i,j=1}^l\,\Omega_R
+       = l!\,v_1^{\otimes l}.
+\]
+In the determinant expansion the powers must match the basis indices minus one, and the two signs cancel. The product is nonzero, a contradiction. This proves the rank bounds, including $a_u=0$.
+
+For the converse project instead onto every assignment of tensor factors to the prescribed direct summands, with the appropriate cardinalities. Other assignments have zero projection of $\Omega$. In a $p$-block $B$ the projection contains the block alternant. On its line $\prod_{i\in B}(1-zX^{(i)})$ acts by $\det(1-zX_B)=(1-zu_B)^p$. The formal $c$th power thus acts by $(1-zu_B)^q$. Since the operators on the tensor factors commute, $P_B(x_i)[X]$ acts on that vector by
+\[
+ [z^q]\frac{(1-zu_B)^q}{1-zX^{(i)}}=(X^{(i)}-u_B I)^q=0.
+\]
+Thus $J_{\mathcal B}$ annihilates the projection for this assignment, without any condition on the remaining $r$ factors. Apply \eqref{eq:local-intersection} and \eqref{eq:alt} and sum the projections.
+\end{proof}
+
+\section{Identification of the Symmetric-Power Symbol}\label{sec:symmetric-symbol}
+Throughout this section assume $2\leq r\leq p-1$ in the notation of Theorem~\ref{thm:generators}. Put
+\begin{equation}\label{eq:high-parameters}
+ s=p-r+1,\qquad c=q/p,\qquad D=(m+1)q=c(n+s-1).
+\end{equation}
+
+Let $F_{\rm hi}$ be the remaining symbol, with target the top summand $W_{s\theta}$ of $\operatorname{End}(\operatorname{Sym}^s V)$. We first identify it and then determine its zero set on $Z_{\rm sm}$.
+
+\subsection{A differential identity for the integral kernel}
+For now allow any $1\le s<n$ and $c>0$, without an integrality assumption on $D=c(n+s-1)$.
+
+The zero-weight space of $\operatorname{End}(\operatorname{Sym}^s V)$ is the diagonal endomorphism space in the monomial basis $u^\alpha$, where $\alpha\in\Z_{\ge0}^n$ and $|\alpha|=s$. Write $f_\alpha$ for the diagonal coefficient. The action of $E_{ij}$ on $\operatorname{Sym}^s V$ is $u_i\partial_{u_j}$, so the action on endomorphisms is its commutator. Two successive commutators give
+\begin{align}\label{eq:occupancy-action}
+ (T_{ij}f)_\alpha={}&\alpha_i(1+\alpha_j)
+      (f_\alpha-f_{\alpha-e_i+e_j})\notag\\
+ &+\alpha_j(1+\alpha_i)
+      (f_\alpha-f_{\alpha+e_i-e_j}),
+\end{align}
+where $e_i$ denotes the $i$th standard coordinate vector and terms with zero prefactor are omitted.
+
+The decomposition
+\[
+ \operatorname{End}(\operatorname{Sym}^s V)\cong
+ \bigoplus_{j=0}^s W_{j\theta}
+\]
+is multiplicity free (equivalently, use contraction of symmetric tensors with their duals). Taking zero weights and subtracting the corresponding dimensions for $s-1$ yields
+\begin{equation}\label{eq:top-zero-weight-dimension}
+ \dim W_{s\theta}[0]=\binom{n+s-1}{s}-\binom{n+s-2}{s-1}
+ =\binom{n+s-2}{s}.
+\end{equation}
+
+\begin{theorem}[Polynomial uniqueness]\label{thm:polynomial-uniqueness}
+For $1\le s<n$ and $c>0$ nonintegral, the space of $\mathfrak S_n$-equivariant polynomial solutions of \eqref{eq:radial} with values in $W_{s\theta}[0]$ has dimension at most one.
+\end{theorem}
+We prove this in Appendix~\ref{sec:polynomial-solutions}. In this statement and in the appendix the coefficient $1/(k+n)$ in \eqref{eq:radial} is understood to be $c$. The following computation applies both to its arc integrals and to the circular solution below. It uses the hypergeometric kernel of the KZ system \cite{SV1990,SV1991}. For a list $(i_1,\ldots,i_s)$ of multiplicities $\beta=(\beta_1,\ldots,\beta_n)$ put
+\[
+ P_a(j)=(y_a-x_j)^{-1},\quad K=\prod_a P_a(i_a),\qquad
+ \Phi=\prod_{a,l}(y_a-x_l)^c\prod_{a<b}(y_b-y_a)^{2c}.
+\]
+Let brackets denote averaging over the $s!$ permutations of the list. Put $R_\beta=\langle K\rangle$ and $R=(R_\beta)_\beta$. On any local branch,
+\begin{equation}\label{eq:exact}
+ \partial_{x_i}(\Phi R_\beta)+
+ \sum_a\partial_{y_a}\big(\Phi\langle{\bf1}_{i_a=i}K\rangle\big)
+ =c\Phi\sum_{j\ne i}\frac{(T_{ij}R)_\beta}{x_i-x_j}.
+\end{equation}
+Indeed the derivatives of $K$ cancel. For each $j\ne i$ the single-variable terms, divided by $c\Phi$, are the averages of $K$ times
+$\sum_{a:i_a=i}P_a(j)-\sum_{a:i_a=j}P_a(i)$.
+Partial fractions give the terms linear in $\beta$ in \eqref{eq:occupancy-action}. The pair terms for equal labels cancel. For the $\beta_i\beta_j$ pairs of distinct labels $i,j$, average the two assignments and use
+\[
+ \frac{P_a(i)P_b(j)-P_b(i)P_a(j)}{y_a-y_b}
+ =\frac{P_a(i)P_b(j)+P_b(i)P_a(j)-P_a(i)P_b(i)-P_a(j)P_b(j)}{x_i-x_j}.
+\]
+The factor $2$ in the pair exponent cancels the averaging factor $1/2$. This gives the two quadratic terms in \eqref{eq:occupancy-action} and proves \eqref{eq:exact}.
+
+Return to \eqref{eq:high-parameters}, so $D$ is a positive integer.
+
+\subsection{Construction of a polynomial solution}\label{subsec:circular-construction}
+For a matrix $X\in\mathfrak{gl}_n$ define the formal power series
+\begin{equation}\label{eq:high-HB}
+ H_X(z)=\det(I-zX)^c,\qquad
+ B_i(u)=[z^i]\frac{H_X(z)}{1-zu}\quad(i\geq0).
+\end{equation}
+The power of the determinant is defined by its expansion at $z=0$ with constant term one. Write $H_j=[z^j]H_X(z)$ and put $H_j=0$ for $j<0$. In particular,
+\begin{equation}\label{eq:high-B-expansion}
+ B_i(u)=\sum_{a=0}^i H_{i-a}u^a.
+\end{equation}
+The coefficient $H_j$ is a polynomial in the entries of $X$, homogeneous of degree $j$. Thus $B_i(X)$ is a polynomial matrix of degree $i$. Its definition involves no choice of eigenvalues or of a branch at a nonzero value of $z$.
+
+Let $z_a=e^{\mathrm i\theta_a}$ for $1\leq a\leq s$. Denote by $L_c$ the normalized linear functional on Laurent polynomials defined by
+\begin{equation}\label{eq:circular-average}
+ L_c[P]=\frac{1}{Z_{s,c}}\int_{[0,2\pi]^s}P(z)
+   \prod_{a<b}|z_a-z_b|^{2c}\prod_a\frac{d\theta_a}{2\pi},
+\end{equation}
+where $Z_{s,c}$ is the same integral with $P=1$. Since $c>0$, the density is continuous and nonnegative and $0<Z_{s,c}<\infty$. In particular $L_c[1]=1$. The functional is invariant under permutations of the $z_a$ and under simultaneous rotations $z_a\mapsto e^{\mathrm i\phi}z_a$. Hence it annihilates every Laurent polynomial homogeneous of nonzero total $z$-degree.
+
+For scalar variables $u_1,\ldots,u_s$ put
+\begin{equation}\label{eq:high-G}
+ G_X(u_1,\ldots,u_s)=
+ \sum_{\substack{i_1+\cdots+i_s=sD\\i_a\geq0}}
+ L_c\left[\prod_{a=1}^s z_a^{i_a-D}\right]
+ \prod_{a=1}^s B_{i_a}(u_a).
+\end{equation}
+This is a finite sum and is symmetric in these variables. For an operator $A$ on $V$ write $A^{(a)}$ for its action in the $a$th tensor factor of $V^{\otimes s}$. Define
+\begin{equation}\label{eq:high-G-matrix}
+ \mathcal G(X)=\left.
+ \sum_{\substack{i_1+\cdots+i_s=sD\\i_a\geq0}}
+ L_c\left[\prod_a z_a^{i_a-D}\right]
+ \prod_a B_{i_a}(X)^{(a)}\right|_{\operatorname{Sym}^s V}.
+\end{equation}
+We identify the symmetric power with the invariant subspace of the tensor power, over $\C$. The operator inside the restriction commutes with tensor-factor permutations because the coefficients of the sum are symmetric. It therefore preserves that subspace. Since $H_X$ is conjugation invariant and each $B_i(X)$ transforms by conjugation, $\mathcal G$ is an equivariant polynomial map into the endomorphism space, homogeneous of degree $sD$.
+
+For diagonal $X=\operatorname{diag}(x_1,\ldots,x_n)$, the diagonal coefficient of $\mathcal G(X)$ corresponding to the monomial $u^\alpha$ is
+\begin{equation}\label{eq:high-diagonal}
+ g_\alpha(x)=G_X(u_1,\ldots,u_s),
+\end{equation}
+where $x_i$ occurs $\alpha_i$ times in the list of scalar arguments. Indeed, on each ordered elementary tensor the eigenvalue is the corresponding expression \eqref{eq:high-G}, and this expression is independent of the order of the arguments. We will prove that $g$ is a solution of \eqref{eq:radial} in the top summand.
+
+For a product of Laurent series bounded below in each variable we apply $L_c$ to its finite component of total degree zero. For $|x_i|<1$ the series here converge absolutely and uniformly on the torus, so
+\[
+ g_\beta=L_c\left[\prod_{a=1}^s
+       \frac{z_a^{-D}H_X(z_a)}{1-z_a x_{i_a}}\right].
+\]
+Set $y_a=z_a^{-1}$ and orient the $y$-circles positively, using their uniform angular measure. In the variables $y$ this is the integral of $R_\beta$ against
+\[
+ Z_{s,c}^{-1}\widehat\Phi\,\prod_a\frac{dy_a}{2\pi\ii},\qquad
+ \widehat\Phi=\Big(\prod_a y_a^D H_X(y_a^{-1})\Big)
+                         \prod_{a<b}|y_b-y_a|^{2c}.
+\]
+Here $R_\beta$ is evaluated on the $y$-circles. Each kernel factor contributes $y_a^{-1}$ against $dy_a$, and the weight is symmetric. Away from collisions $\widehat\Phi$ is locally a constant multiple of a branch of $\Phi$, since
+$(y_b-y_a)^2=-y_a y_b|y_b-y_a|^2$ and $D=nc+c(s-1)$. Use the binomial branch of $H_X$ for $|x_i|<1$. The local multiplier is independent of $x$ and $y$.
+
+Integrate \eqref{eq:exact} with this weight in place of $\Phi$. The $y$-derivatives have zero integral by periodicity and vanishing at collisions. More precisely, with the other angles fixed and distinct the primitive is continuous and piecewise smooth, with derivative bounded near a collision by a constant times the angular distance to power $2c-1$. Joint absolute integrability follows since the other pair factors are bounded and the kernels have no poles on the circles. Differentiation in $x$ is locally dominated on $|x_i|<1$. Thus $g$ solves \eqref{eq:radial}, and the identity extends by polynomiality after clearing denominators. It is permutation equivariant. By \eqref{eq:euler} the summand $W_{j\theta}[0]$ has Euler eigenvalue $cj(n+j-1)$, which equals $sD$ only for $j=s$. Therefore $g$ takes values in $W_{s\theta}[0]$, and by density $\mathcal G$ takes values in $W_{s\theta}$.
+
+\subsection{Evaluation by the Morris integral}\label{subsec:high-morris}
+For a complex number $a$ and a nonnegative integer $D$ write $(a)_D=\prod_{t=0}^{D-1}(a+t)$, with $(a)_0=1$. For $1\leq \ell\leq n$, take $X_\ell=\operatorname{diag}(1^\ell,0^{n-\ell})$ and set every scalar argument equal to one. Denote this diagonal coefficient of $\mathcal G(X_\ell)$ by $\Phi_\ell$.
+
+\begin{proposition}[Two-eigenvalue evaluation]\label{prop:high-morris}
+One has
+\begin{equation}\label{eq:high-morris}
+ \Phi_\ell=(-1)^{sD}\prod_{j=0}^{s-1}
+ \frac{((\ell+j)c-D)_D}{(1+jc)_D}.
+\end{equation}
+In particular, writing $\ell=pa+d$, $0\leq d<p$, one has
+\begin{equation}\label{eq:high-residue-test}
+ \Phi_\ell\ne0\quad\Longleftrightarrow\quad 1\leq d\leq r-1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At $X_\ell$ with all scalar arguments equal to one, $H(z)/(1-z)=(1-z)^{\ell c-1}$. For a formal parameter $A$ define
+\[
+ \Psi(A)=L_c\left[\prod_{a=1}^s z_a^{-D}(1-z_a)^A\right]
+\]
+by the finite total-degree-zero convention. It is a polynomial in $A$, since only coefficients $\binom{A}{i_a}$ with $i_1+\cdots+i_s=sD$ occur. In particular $\Phi_\ell=\Psi(\ell c-1)$. For integers $A\geq D$ the expression is an actual Laurent polynomial and
+\[
+ z^{-D}(1-z)^A=(-1)^D(1-z)^{A-D}(1-z^{-1})^D.
+\]
+The Morris integral in its circular form (see \cite[(1.17)--(1.18)]{FW2008}, with simultaneous rotation of the integration variables by $\pi$) gives, for nonnegative integers $a,b$,
+\begin{align*}
+ L_c\left[\prod_{j=1}^s(1-z_j)^a(1-z_j^{-1})^b\right]
+ &=\prod_{j=0}^{s-1}\frac{\Gamma(1+a+b+jc)\Gamma(1+jc)}
+ {\Gamma(1+a+jc)\Gamma(1+b+jc)}.
+\end{align*}
+Here the product is divided by its value for $a=b=0$, so that the normalization agrees with \eqref{eq:circular-average}. Taking $a=A-D$ and $b=D$ yields
+\[
+ \Psi(A)=(-1)^{sD}\prod_{j=0}^{s-1}
+ \frac{(1+A-D+jc)_D}{(1+jc)_D}.
+\]
+Both sides are polynomials in $A$ and agree at all integers $A\geq D$. They therefore agree identically, and substituting $A=\ell c-1$ proves \eqref{eq:high-morris}. This interpolation does not involve a nonintegral power of $1-z$ on the unit circle.
+
+All denominator factors in \eqref{eq:high-morris} are positive. A numerator vanishes precisely if $(\ell+j)c\in\{1,\ldots,D\}$ for some $0\leq j\leq s-1$. In the given range $1\leq\ell+j\leq n+s-1=(m+1)p$, coprimality of $p,q$ shows that this is equivalent to $p\mid\ell+j$. The interval of integers $[\ell,\ell+s-1]$ contains a multiple of $p$ exactly when $d=0$ or $d\geq r$, since $s-1=p-r$. This proves \eqref{eq:high-residue-test}.
+\end{proof}
+
+Taking $\ell=1$ gives $\Phi_1\ne0$ as $r\ge2$. Both $F_{\rm hi}$ and $\mathcal G$ therefore have nonzero diagonal restrictions, using \cite[Theorem~1.2]{AJM2021} for the former. Since $2\le s<p<n$, Theorem~\ref{thm:polynomial-uniqueness} and density give
+\begin{equation}\label{eq:high-identification}
+ F_{\rm hi}=\lambda\mathcal G,\qquad\lambda\in\C^\times .
+\end{equation}
+In particular $\mathcal G$ is invariant under scalar translation.
+
+\subsection{The two conditions from the symmetric power}
+\begin{proposition}\label{prop:high-test}
+For $X\in Z_{\rm sm}$ and $r\ge2$, the symbol $F_{\rm hi}$ vanishes at $X$ if and only if there is an eigenvalue $b$ with
+\[
+ d_b=r,\qquad N_b^{q(a_b+1)}=0 .
+\]
+\end{proposition}
+\begin{proof}
+Suppose $\mathcal G(X)=0$. The semisimple part of $X$ is also a zero, by scaling the Jordan chains. The diagonal restriction $g$ remains zero when we vary the distinct eigenvalues of this part. Indeed, if $x_i=u_a$ for $i$ in a group $C_a$, summing \eqref{eq:radial} over $C_a$ cancels all internal terms before specialization, giving
+\[
+ \partial_{u_a}g=\sum_{b\ne a}\frac{c}{u_a-u_b}
+              \sum_{i\in C_a,\ j\in C_b}T_{ij}g .
+\]
+The remaining denominators are regular at the specialization. Uniqueness along paths in the connected configuration space propagates zero, and continuity allows collisions. Since $\sum d_u=r$ by Proposition~\ref{prop:small}, any splitting of the residual multiplicity gives an eigenvalue of multiplicity $\ell=pa+d$ and $1\le d<r$. Moving it to $1$ and all other eigenvalues to $0$ contradicts \eqref{eq:high-residue-test}. Hence $d_b=r$ for one $b$.
+
+Assume now $d_b=r$, and translate $b$ to zero, retaining $X$ for the translated matrix. Then
+\[
+ H_X(z)=\prod_{u\ne0}(1-uz)^{qa_u},\quad L=\deg H_X=q(m-a_0)<D.
+\]
+Consequently \eqref{eq:high-B-expansion} gives
+\[
+ B_{D+j}(X)=X^j B_D(X)\quad(j\ge0),\qquad
+ B_D(X)=X^{q(a_0+1)}\prod_{u\ne0}(X-uI)^{qa_u}.
+\]
+By \eqref{eq:small-locus} this operator vanishes on each generalized eigenspace with nonzero eigenvalue, and its restriction at zero is $N_0^{q(a_0+1)}$ times an invertible operator. If $B_D(X)=0$, every term of \eqref{eq:high-G-matrix} vanishes since some $i_a\ge D$. Otherwise its image is a nonzero $X$-stable subspace of $V_0$. Choose $v$ with $0\ne w=B_D(X)v\in\ker X$. Then $B_{D+j}(X)v=0$ for $j>0$. Only the tuple $(D,\ldots,D)$ survives on $v^{\otimes s}$, so $\mathcal G(X)v^{\otimes s}=w^{\otimes s}\ne0$ by $L_c[1]=1$. This proves both implications.
+\end{proof}
+
+\section{The Common Zero Locus}\label{sec:common-locus}
+\begin{theorem}[Non-admissible rational levels]\label{thm:common-locus}
+For $2\le p<n$ and $(p,q)=1$ one has
+\[
+ X_{L_{-n+p/q}(\slie_n)}=\overline{\Dcal_{m,p,r,q}} .
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:generators} and Proposition~\ref{prop:ideal-symbols} we seek the trace-zero common zeros of the symbols. Every member of $\Dcal_{m,p,r,q}$ is a common zero of the symbols of the small representations by Proposition~\ref{prop:small}. For $r\ge2$ its remaining block has $d_b=r$, $a_b=0$ and $N_b^q=0$, so Proposition~\ref{prop:high-test} gives the other vanishing. This proves one inclusion by closedness.
+
+Conversely take a trace-zero common zero. Equations \eqref{eq:small-locus} give $\sum a_u=m$ and $\sum d_u=r$. For $r\ge2$ apply Proposition~\ref{prop:high-test}. For $r=0,1$ concentration is automatic, and the rank bound on each generalized eigenspace implies $N_u^{qa_u+1}=0$ because a nilpotent on an invariant space of dimension at most one is zero. Thus in all cases at most one $d_u$ is positive and
+\[
+ \operatorname{rank}N_u^{qa_u}\le d_u,\qquad N_u^{q(a_u+1)}=0 .
+\]
+For the partition $\lambda$ at $u$ put $a=a_u$, $d=d_u$ and $S_j=\sum_{i\le j}\lambda_i$. Since $\operatorname{rank}N_u^e=\sum_i(\lambda_i-e)_+=\max_{j\ge0}(S_j-je)$, these bounds are equivalent to
+\begin{align*}
+ S_j &\le\min\{pa+d,jqa+d,jq(a+1)\}\\
+     &=a\min(p,jq)+\min(d,jq)\qquad (j\ge1).
+\end{align*}
+The equality uses $d<p$. In other words $\lambda\preceq a\nu_p(q)+\nu_d(q)$.
+
+For each eigenvalue $u$ group $a_u$ of the original $p$-blocks and, if $d_u>0$, the $r$-block. To realize the componentwise sum of their partitions $\lambda^{(h)}$, give the blocks distinct eigenvalues $t_h$ tending to $u$. For each row $j$ use the companion matrix of
+$\prod_h(T-t_h)^{\lambda^{(h)}_j}$, omitting empty rows. The Chinese remainder theorem gives the required separated Jordan types. At the limit each row becomes a single block of the summed length. Do this simultaneously for all groups and subtract the scalar mean, which tends to zero, to preserve trace zero. The dominance order for nilpotent orbit closures now gives the prescribed partitions on the generalized eigenspaces. This proves the reverse inclusion.
+\end{proof}
+For $r=0,1$ this proof depends only on Sections~\ref{sec:radial} and~\ref{sec:small-geometry}.
+
+The same degeneration shows that \eqref{eq:small-locus} alone characterizes $Z_{\rm sm}$. Indeed, replace the $r$-block by $r$ separate singletons, possible by Proposition~\ref{prop:small}. Merge $a_u$ blocks and $d_u$ singletons at each $u$. The resulting maximal partition is $a_u\nu_p(q)+(d_u)$, omitting a zero part. Its first $j\ge1$ rows sum to $\min(pa_u+d_u,jqa_u+d_u)$, which gives precisely the rank bound in \eqref{eq:small-locus} by the same row calculation.
+
+\section{Classification at All Levels and Applications}\label{sec:all-levels}
+
+\subsection{Simple, critical and admissible levels}
+We recall the known cases outside $2\le p<n$ in our normalization.
+
+\begin{proposition}[Known cases]\label{prop:known-levels}
+For $n\ge2$ the following hold.
+\begin{enumerate}
+\item If $k+n\notin\Q_{\ge0}$ or $k+n=1/q$ with $q\in\Z_{>0}$, then $X_{L_k(\slie_n)}=\slie_n$.
+\item At $k=-n$, one has $X_{L_k(\slie_n)}=\N$.
+\item If $k+n=p/q$ in lowest terms with $p\ge n$, then $X_{L_k(\slie_n)}=\overline{\Ocal_{\nu_n(q)}}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion, the simplicity criterion of Gorelik--Kac \cite[Theorem~0.2.1]{GK2007}, with all roots of squared length two, gives simplicity of $V^k(\slie_n)$ precisely when the shifted level does not lie in $\Q_{\ge0}\setminus\{1/q:q\in\Z_{>0}\}$. The PBW identification of the $C_2$-algebra then gives the whole Lie algebra as the associated variety.
+
+For the second assertion, take the graded central character at the critical level, which annihilates the positive-degree part of the Feigin--Frenkel center. The corresponding central reduction of the vacuum module is simple by Frenkel--Gaitsgory. Its associated graded for the Li filtration is the coordinate algebra of the arc space of the nilpotent cone (see \cite[Section~2, equation~(10)]{ArakawaCritical}, and the original critical-level results in \cite{FG2004}). In fact its $C_2$-algebra is $\C[\N]$. This central reduction is the simple graded vacuum quotient, hence gives the asserted critical-level variety.
+
+For the third assertion, the simply-laced admissibility criterion is $p\ge n$. Arakawa's theorem \cite[Theorem~5.7.1]{Arakawa2015} describes the associated variety as the closure of the orbit determined by the denominator $q$, namely the locus of nilpotent $x$ such that $(\operatorname{ad}x)^{2q}=0$. If $t$ is the largest Jordan block of $x$ on $\C^n$, the largest Jordan block of $\operatorname{ad}x$ on $\slie_n$ has size $2t-1$ for $t\ge2$. For $t=1$ the adjoint action is zero. Indeed, the defining representation decomposes into $\mathfrak{sl}_2$-modules of dimensions the Jordan block sizes, and the largest highest weight in its endomorphism representation is $2t-2$. The scalar summand does not remove that constituent when $t\ge2$. Thus the condition is exactly $t\le q$. The largest partition of $n$ with this constraint is $\nu_n(q)$, since its first $j$ parts sum to $\min(n,jq)$. Nilpotent orbit closure order is the dominance order, giving the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Proposition~\ref{prop:known-levels} and Theorem~\ref{thm:common-locus}.
+\end{proof}
+
+\subsection{Comparison with the rational-level conjecture}\label{subsec:syz-comparison}
+We use version~2 of \cite{SYZ2026}. Its shifted-level parameters $M/u$ are our $p/q$.
+
+\begin{proposition}[Identification of the predicted variety]\label{prop:syz-comparison}
+For $\slie_n$ and any positive rational shifted level $p/q$ in lowest terms, the right-hand side of \cite[Conjecture~3.1.1]{SYZ2026} equals the corresponding right-hand side of Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+For a nilpotent element with partition $\lambda$, its Bala--Carter Levi has block sizes the nonzero parts of $\lambda$, and the element is regular nilpotent in each block. Indeed, the standard module is the direct sum of the Jordan chains, and a regular nilpotent matrix in a block cannot lie in a proper Levi of that block. In type $A$ every Levi is a block Levi up to conjugacy, so this gives the minimal Levi up to conjugacy.
+
+By \cite[Section~2.2]{SYZ2026} the cyclotomic level is one plus half the largest adjoint weight of the neutral element on the Bala--Carter Levi. On a block of size $h$, a principal triple has largest adjoint weight $2(h-1)$. A block of size one contributes zero, including its center. Consequently the cyclotomic level of $\lambda$ is $\lambda_1$. Thus the orbit selected by $p$ is the largest partition with parts at most $p$. For $p<n$ it is $(p^m,r)$ with a zero remainder omitted. For $p\ge n$ it is $(n)$.
+
+In simply-laced type the metaplectic dual has the same root type and the same weighted Dynkin diagrams, and the corresponding Levi has the same block sizes \cite[Section~2.3.4]{SYZ2026}. On each nontrivial block of size $h$, the orbit in the dual Levi is regular. Covering duality of degree $q$ sends that orbit to the orbit of partition $\nu_h(q)$, by \cite[Proposition~3.2.2]{SYZ2026} applied to the simple factor of type $A_{h-1}$. The map on the reductive Levi is taken factor by factor because the nilpotent orbit and the infinitesimal-character description of covering duality split over the semisimple factors, and the central torus contributes no nilpotent direction. This follows also from the primitive-ideal definition in \cite[Definition~2.3.2]{SYZ2026}. For a block of size one the nilpotent orbit is zero.
+
+Hence if $2\le p<n$, the Levi is $\mathfrak s(\mathfrak{gl}_p^{\oplus m}\oplus\mathfrak{gl}_r)$, and the prescribed nilpotent partitions on its factors are exactly $\nu_p(q),\ldots,\nu_p(q),\nu_r(q)$. By the definition of a decomposition class, its closure is $\overline{\Dcal_{m,p,r,q}}$. This equals the closure of the generalized sheet in the conjecture by \cite[Equation~(2.4.2)]{SYZ2026}.
+
+If $p=1$, the selected partition is $(1^n)$ and the Levi is a Cartan subalgebra. The regular semisimple locus is dense in $\slie_n$. If $p\ge n$, the Levi is the whole Lie algebra and the class is just $\Ocal_{\nu_n(q)}$. These are the remaining two positive rational cases.
+\end{proof}
+
+\begin{corollary}\label{cor:syz-type-a}
+The rational-level associated-variety conjecture of Shan--Yan--Zhao holds in type $A$.
+\end{corollary}
+\begin{proof}
+Combine Proposition~\ref{prop:syz-comparison} with Proposition~\ref{prop:known-levels} and Theorem~\ref{thm:common-locus}. For the integer-level specialization $q=1$, all the prescribed nilpotent partitions in the Levi are $(1^h)$, so this also identifies the formula with the integer-level prediction of \cite{SYZ2025}.
+\end{proof}
+
+We use ``generalized sheet'' in the sense of \cite{SYZ2026}, without requiring the decomposition class to be dense in an ordinary sheet. In particular, for $q>1$ the Levi orbit need not be rigid.
+
+\subsection{Irreducibility, dimension and nilpotent intersections}
+\begin{proof}[Proof of Corollary~\ref{cor:geometry}]
+The known cases in Proposition~\ref{prop:known-levels} are irreducible. For the new case let $U$ denote the open subset of the eigenvalue hyperplane $p\sum_i t_i+rb=0$ on which the listed eigenvalues are pairwise distinct, with the last eigenvalue omitted if $r=0$. It is nonempty and irreducible, of dimension $m+\delta-1$. Choose fixed Jordan matrices of the prescribed types. Conjugation of the block matrices defines a surjective morphism from $GL_n\times U$ onto $\Dcal_{m,p,r,q}$. Its source is irreducible, so the closure is irreducible.
+
+For a nilpotent Jordan matrix of partition $\lambda$, its centralizer in $GL_h$ has dimension $\sum_j(\lambda'_j)^2$. This follows from the decomposition into cyclic $\C[T]$-modules since the space of homomorphisms between chains of sizes $a,b$ has dimension $\min(a,b)$. For distinct eigenvalues there are no cross-block intertwiners. The fibers of the above parameterization have dimension
+\[
+ m\sum_j\bigl(\nu_p(q)'_j\bigr)^2+\sum_j\bigl(\nu_r(q)'_j\bigr)^2.
+\]
+Indeed, there are only finitely many eigenvalue lists giving the same spectrum, and for each list the conjugating matrices form a centralizer coset. Subtracting this dimension gives the claimed formula.
+
+For the nilpotent intersection, specialize the partition conditions in Section~\ref{sec:common-locus} to a single eigenvalue zero. Here $a_0=m$ and $d_0=r$, so the maximal partition is
+\[
+ \lambda_*=m\nu_p(q)+\nu_r(q).
+\]
+All partitions dominated by it occur by Theorem~\ref{thm:common-locus}, and no others occur. This is precisely the nilpotent orbit closure claimed in the corollary.
+\end{proof}
+
+For an arithmetic version of the dimension formula, write $h=Aq+B$ with $0\le B<q$. The centralizer dimension of $\nu_h(q)$ is
+\[
+ C_q(h):=\sum_j\bigl(\nu_h(q)'_j\bigr)^2=qA^2+(2A+1)B.
+\]
+Indeed, its column lengths are $A+1$ for the first $B$ columns and $A$ for the remaining columns, with zero columns allowed. In particular $C_q(0)=0$. The dimension of the nilpotent intersection at these non-admissible levels is $n^2-m C_q(p)-C_q(r)$ because the multiset of column lengths of the componentwise sum of partitions is the union of their multisets of column lengths. Thus the codimension of the nilpotent intersection in the associated variety is exactly $m+\delta-1$.
+
+\subsection{Quasi-lisse levels and Drinfeld--Sokolov reduction}
+For these reduced adjoint-invariant Poisson varieties the symplectic leaves are adjoint orbits. The nilpotent cone has finitely many orbits, whereas $\slie_n$ has infinitely many. At these non-admissible levels the eigenvalue parameter space has dimension $m+\delta-1>0$. If $r=0$, then $p<n$ forces $m\ge2$, and if $r>0$, then $m\ge1$. Thus the corresponding varieties have infinitely many symplectic leaves. This recovers the noncritical type $A$ quasi-lisse criterion of \cite[Theorem~1.1]{ADS2026}. At the critical level the variety has finitely many symplectic leaves, but the usual Sugawara conformal vector is unavailable.
+
+\begin{proof}[Proof of Corollary~\ref{cor:ds}]
+By the theorem on associated varieties of quantum Drinfeld--Sokolov reductions in \cite{Arakawa2015} (Theorem~4.6.1 and Proposition~4.6.2), $H^0_{DS,f}(L_k)$ is nonzero exactly when $f\in X_{L_k}$. In this case its associated variety is $X_{L_k}\cap\mathbb S_f$, where $\mathbb S_f$ is the Slodowy slice through $f$. By Corollary~\ref{cor:geometry}, membership of a nilpotent $f$ of partition $\mu$ is equivalent to $\mu\preceq\lambda_*$. This proves the assertion. No equality of the reduced vertex algebra with its simple quotient is needed.
+\end{proof}
+
+\begin{corollary}[Principal reduction]\label{cor:principal-reduction}
+In the non-admissible range $2\le p<n$, principal Drinfeld--Sokolov reduction is nonzero if and only if $q\ge p$.
+\end{corollary}
+\begin{proof}
+The regular partition $(n)$ is dominated by $\lambda_*$ only if $\lambda_*=(n)$. Since $m\ge1$, this happens precisely when $\nu_p(q)=(p)$ and, when present, $\nu_r(q)=(r)$. As $r<p$, these conditions are equivalent to $q\ge p$. Apply Corollary~\ref{cor:ds}.
+\end{proof}
+
+For completeness, let $\Lambda_{n,p,q}$ denote the componentwise sum $m\nu_p(q)+\nu_r(q)$, using $n=mp+r$ for every $p\ge1$ (and allowing $m=0$). Its initial row sums are
+\begin{equation}\label{eq:row-sums-all}
+ \sum_{i=1}^{j}(\Lambda_{n,p,q})_i
+ =m\min(p,jq)+\min(r,jq),\qquad j\ge1.
+\end{equation}
+These row sums describe the maximal nilpotent partition in all positive rational cases.
+
+The nonvanishing criterion for the reduction at every positive rational shifted level can therefore be expressed as
+\[
+ H^0_{DS,f}(L_{-n+p/q}(\slie_n))\ne0
+ \quad\Longleftrightarrow\quad \mu\preceq\Lambda_{n,p,q},
+\]
+by Theorem~\ref{thm:main}. In particular, principal reduction is nonzero exactly for $q\ge\min(p,n)$ in this range. At a level where $V^k(\mathfrak g)$ is simple, or at the critical level, every nilpotent $f$ lies in the associated variety. None of these nonvanishing statements identifies the reduction with the simple $W$-algebra.
+
+All geometric statements here concern reduced associated varieties. In particular, neither reducedness of the full $C_2$-algebra nor the equality with the Higgs branch of a specified four-dimensional theory follows from the classification alone. The latter requires a further identification with the corresponding physical theory.
+
+\appendix
+\section{Uniqueness of Polynomial Solutions via Period Integrals}\label{sec:polynomial-solutions}
+We prove Theorem~\ref{thm:polynomial-uniqueness} directly at the specified parameter. The use of arcs is related to the homological models of \cite{Kohno2012,Martel2022}. We need only two coefficients of each exchange. Taking a puncture itself as the common endpoint ensures that every period vector is horizontal.
+
+\subsection{Period integrals and parallel transport}\label{app:motion}
+Relabel the $n$ punctures $x_0,\ldots,x_L$, $L=n-1$. Join $x_0$ to the other punctures by oriented simple arcs, disjoint except at $x_0$, with distinct initial directions. Use regular piecewise smooth arcs with no reversing corners. For each weak composition $\alpha$ of $s$ into $L$ parts, put $\alpha_j$ ordered points on arc $j$. Integrate
+\[
+  \Phi R_\beta\,dy_1\cdots dy_s
+\]
+from Section~\ref{sec:symmetric-symbol} over the product of these ordered simplices. Number variables by arc and then by increasing parameter, using path derivatives in ordinary product measure. Choose logarithms of the differences on the contractible open domain independently of the row $\beta$ and transport them continuously. Let $P$ be the matrix whose columns are these period vectors.
+
+Each period vector satisfies \eqref{eq:radial} under motion of the punctures and is unchanged under deformation with fixed punctures. We give the transport argument. On each stage of the motion parametrize the smooth pieces on fixed subintervals with bounded derivatives, so adjacent pieces have the same velocity at their common corner. When a new piece starts growing, apply the argument first at positive lengths and then take its length to zero. For $c>2$ the integrands are bounded there and the contribution from the disappearing piece tends to zero. First assume that $c>2$ is real. On differentiating the pulled-back integral, variation of the contours contributes total derivatives in the path parameters, with the path velocity replacing the corresponding tangent. Indeed for one factor this is the identity
+\[
+ \partial_\tau\big(U(y)y_t\big)=\partial_t\big(U(y)y_\tau\big)
+\]
+for the path-dependent part, with $U$ holomorphic in $y$ on the chosen branch. The explicit puncture derivatives are given by \eqref{eq:exact}. Its $y$-derivatives likewise become total parameter derivatives. All these boundary terms vanish at either endpoint and at adjacent collisions because the common endpoint also carries exponent $c$. Each variable has at most one simple pole paired with its puncture power, so first derivatives are bounded there for $c>2$. One may truncate at positive gaps, let the gaps tend to zero and cancel the internal faces at corners. The remaining term is precisely the radial equation along the motion.
+
+To extend the identity in $c$, each period is holomorphic for $\Re c>0$. In a regular parameter $0<t<1$ a majorant per variable on compact subsets with $\Re c\ge\delta>0$ is
+$C[t(1-t)]^{\min(0,\delta-1)}$.
+Pair factors are bounded. Arguments are bounded on each simplex by the separated initial directions, regular secants on one arc and compactness away from coincidences. For the piecewise linear and circular arcs used below these bounds hold locally uniformly in the motion, with no uniformity required as an arc degenerates. For a fixed motion the radial transport matrix is entire in $c$ by the iterated integral series for the linear ODE. The transport identity therefore extends from $c>2$ to $\Re c>0$. Local germs in the punctures can equivalently be obtained by moving all arcs by
+$z\mapsto z+\sum_j\chi_j(z)\Delta x_j$
+with disjoint smooth cutoffs equal to one near the respective punctures. For small increments the perturbation has Lipschitz constant less than $1/2$, so every difference ratio lies within $1/2$ of one. Holomorphy follows by the same majorant. In particular the pathwise identity is valid also for motions of the common endpoint.
+
+\subsection{Linear independence of the period vectors}
+Take $x_0=0$ and straight rays to $x_j=\rho_j e^{\ii\phi_j}$ with fixed $0<\phi_1<\cdots<\phi_L<\pi/4$ and positive radii. Restrict the rows to lists omitting $x_0$. The resulting square matrix has size $\binom{L+s-1}{s}$. We show its determinant is nonzero for general radii, allowing arbitrary positive puncture exponents $\gamma_j$ in $\Phi$ while keeping the pair exponent $2c$ with $c>0$ real.
+
+Induct on $L$ for every number of points. With no points the entry is one, and on a single ray the integrand has constant phase and nonzero absolute integral. Let $\rho_1=\varepsilon\downarrow0$ and divide each column having $k$ points on the first ray by
+\[
+ \varepsilon^{k(\gamma_0+\gamma_1)+ck(k-1)} .
+\]
+Rescaling the inner integration variables by $\varepsilon$ leaves a factor $\varepsilon^{k-h'}$ in each summand, where $h'$ counts inner integration variables labelled $x_1$. Other inner denominators stay bounded. On every other ray $|y-x_1|\ge C(|y|+\varepsilon)$ by angular separation. Even when labelled $x_1$, the resulting factor is bounded near zero by a constant times $|y|^{\min(0,\gamma_1-1)}$. The inner endpoints have the usual integrable powers and cross differences occur to positive powers. This gives dominated convergence. All limiting phase choices can be taken continuously since differences between distinct rays lie in fixed sectors, and same-ray differences have fixed argument.
+
+If the row contains $h<k$ labels $x_1$, the limit vanishes. For $h=k$ only assignments using all $k$ labels inside survive. The inner integral has constant phase. The outer integration variables acquire the power $\gamma_0+\gamma_1+2ck$ at zero. Hence the diagonal block is the smaller matrix with that exponent and $s-k$ points, up to nonzero column scalars from branches, inner integrals, distances and the averaging factor $\binom{s}{k}^{-1}$. The branch factors are independent of the row since only $\Phi$ is multivalued. All finitely many smaller determinants can be made nonzero at the same radii by induction and real analyticity. Indeed after parametrizing each ray on $[0,1]$ small relative changes of radii change the differences by uniformly small relative amounts by angular separation, giving local analytic dependence. The limiting block triangular matrix is invertible, proving the assertion.
+
+Return to $\gamma_j=c$. Under positive dilation each column has degree $cs(n+s-1)$. Thus \eqref{eq:euler} places the columns in $W_{s\theta}[0]$. Their number is its dimension by \eqref{eq:top-zero-weight-dimension}, so at the chosen radii they form a basis. This argument proves independence separately at each $c>0$.
+
+\subsection{Monodromy under adjacent braid generators}
+Use coordinates rotated so the first of two adjacent rays is $A(t)=t$, $0\le t\le x$, and the second is $B(t)=(1+\ii b)t$ with $b>0$, ending at its own endpoint. Replace them in angular order by $(L_\varepsilon,A)$, where $L_\varepsilon$ joins the common endpoint to the endpoint of $B$ in three steps (Figure~\ref{fig:adjacent-ray-exchange}).
+\begin{enumerate}
+\item $A_-(t)=(1-\ii\varepsilon)t$ from $0$ to parameter $x$, then the right semicircle about $x$ of radius $\varepsilon x$ from bottom to top,
+\item $A_+(t)=(1+\ii\varepsilon)t$ backwards from $x$ to $\varepsilon$, then the vertical segment to $B(\varepsilon)$,
+\item the remaining part of $B$.
+\end{enumerate}
+The angles are separated, so for small $\varepsilon>0$ the resulting arcs again form a disjoint system away from the common endpoint. The connector lies between $A$ and $B$ and the semicircle stays away from the other rays. To realize the exchange shorten all rays to a common positive real coordinate below $\varepsilon$ and below the real coordinates of all endpoints, interpolate slopes to the new initial segments in the same order, then extend along the new arcs. At each stage the endpoints remain distinct. During extension grow one smooth piece at a time, keeping completed pieces fixed. This exchanges precisely the chosen labels.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=stealth]
+\definecolor{ink}{RGB}{27,55,78}
+\definecolor{tealpath}{RGB}{0,112,113}
+% Reference rays (the initial part of B is not traversed by L_epsilon).
+\draw[ink,thick] (0,0)--(4,0);
+\draw[gray,densely dashed] (0,0)--(.85,.34);
+% Deformed contour, in traversal order.
+\draw[tealpath,very thick] (0,0)--(4,-.48)
+ arc (-90:90:.48)
+ --(.85,.102)--(.85,.34)--(5,2);
+\draw[tealpath,very thick,->] (1.9,-.228)--(2.2,-.264);
+\draw[tealpath,very thick,->] (2.2,.264)--(1.9,.228);
+\draw[tealpath,very thick,->] (2,.8)--(2.3,.92);
+\foreach \a/\b in {0/0,4/0,5/2}{\fill[ink] (\a,\b) circle(1.5pt);}
+\node[ink,above left,inner sep=1pt] at (0,0) {$0$};
+\node[ink,above left,inner sep=2pt] at (4,0) {$x$};
+\node[ink,above,inner sep=2pt] at (5,2) {$\operatorname{end}(B)$};
+\node[tealpath,below] at (3.15,-.40) {$A_-$};
+\node[tealpath,above] at (3,.36) {$A_+$};
+\node[tealpath,above] at (2.8,1.12) {$B$};
+\node[ink,fill=white,inner sep=1pt] at (2.95,0) {$A$};
+\end{tikzpicture}
+\caption{The deformed contour $L_\varepsilon$ (solid teal): the outward pass $A_-$, the counterclockwise semicircle about $x$, the return pass $A_+$, the connector, and the final part of $B$. The solid dark segment is the original ray $A$; the dashed segment is the omitted initial part of $B$. Schematic; not to scale (the connector is displaced for visibility).}
+\label{fig:adjacent-ray-exchange}
+\end{figure}
+
+\begin{lemma}\label{lem:direct-exchange}
+After this continuation and restoration of the row labels, a period vector indexed by a composition with adjacent entries $[a,d]$ is a linear combination of the original period vectors with all other entries unchanged and adjacent entries
+\[
+ [d+j,a-j],\qquad 0\le j\le a.
+\]
+The coefficient for $j=0$ is nonzero. For $[h,0]$ with $h\ge2$, the coefficient at $[1,h-1]$ is $\eta(1-e^{2\pi\ii c})$ with $\eta\ne0$.
+\end{lemma}
+\begin{proof}
+The transported column has $a$ ordered points on $L_\varepsilon$ and $d$ on the unchanged geometric arc $A$. Undoing the row permutation restores the rational kernels. Fix one small $\varepsilon$ for the motion, then decrease it through positive values at fixed endpoints, transporting branches. The fixed-endpoint transport argument in Subsection~\ref{app:motion} keeps the integrals constant.
+
+A point on either the semicircle or the connector contributes $O(\varepsilon^c)$, since its distance from the respective puncture is comparable to $\varepsilon$ and its path length is $O(\varepsilon)$. On the displaced segments the distances to $0$ and $x$ are at least $t$ and $x-t$, respectively, and all other punctures stay away. Thus an integrable majorant per variable there is $C[t(x-t)]^{\min(c-1,0)}$, with the analogous endpoint bounds on the original rays. All pair powers are bounded. These estimates also cover simultaneous approaches to an endpoint.
+
+Fix the numbers on each pass along $A$ and on the final part of $B$. Order the integration variables on both passes together with the $d$ variables on $A$ by their limiting positions on $A$, reversing the order on the return pass. On each resulting chamber the limit gives the full ordered simplex on $A$ with $d+j$ points and that on $B$ with $a-j$ points, where $j$ counts the points on both passes. Extend by zero over the omitted initial segments to apply dominated convergence. At distinct interior limiting positions the differences have nonzero limits. The continued logarithms therefore converge there and, after relabelling, differ from those of the original system of arcs by integer multiples of $\pi\ii$ constant on the connected chamber. By symmetry of $R_\beta$ the resulting phase is independent of the row. Each backward differential contributes a minus sign. For $j=0$ there is only one chamber, giving a nonzero coefficient.
+
+Now take $d=0$, $a=h$, $j=1$. Exactly two chambers occur. The first point of the long arc is on the outward or the return pass. The other $h-1$ points are all on $B$. To compare branches, fix distinct interior limiting positions and a parameter $0<t<x$ for the first point. With all other points fixed, move just that point from $A_-(t)$ around the endpoint to $A_+(t)$ along the long arc. This is a path inside the original ordered simplex, since all subsequent points lie on its final part. Close it by the vertical segment back to $A_-(t)$. For sufficiently small $\varepsilon$ the resulting loop has winding $+1$ about $x$ and zero about every other puncture and every other fixed point. Indeed it bounds a narrowing strip along $A([t,x])$ with a right half-disk at its endpoint. No other limiting point lies on this compact subarc. The closing segment contributes a ratio tending to one since $A(t)$ is distinct from all those points and punctures.
+
+The two branches therefore differ by $e^{2\pi\ii c}$, with no additional phase from the pair factors. The opposite orientations give the coefficient $\eta(1-e^{2\pi\ii c})$, where the outward contribution $\eta$ is nonzero.
+\end{proof}
+
+\subsection{The monodromy-invariant subspace}
+\begin{proof}[Proof of Theorem~\ref{thm:polynomial-uniqueness}]
+At the base point write a polynomial solution as $Pv$ for a unique vector $v$ of coefficients. Along the exchange both the solution and these columns follow the radial equation. After restoring the row labels equivariance gives $Pv=PR_i v$, where $R_i$ is the exchange matrix of Lemma~\ref{lem:direct-exchange}. Independence gives $v=R_i v$. The initial value determines the solution by transport on the connected regular locus.
+
+Call a weak composition binary if every entry is $0$ or $1$. In the equation for target $[0,1]$ the only source is $[1,0]$, with nonzero coefficient. Adjacent transpositions connect all binary compositions of $s$, so the coefficient of any one binary composition determines the others. Such compositions exist because $s\le L$.
+
+Assume all binary coefficients vanish and $v\ne0$. Choose a nonzero coefficient indexed by a composition with maximal support size $M$. Then $M<s\le L$, so the composition has an entry at least two and a zero entry. For any fixed exterior data, the equation at $[0,h]$ has the sole source $[h,0]$ with a nonzero multiplier. Thus interchanging a zero entry with an adjacent entry in either direction preserves nonvanishing of the corresponding coefficient. By successive adjacent transpositions involving a zero entry, we obtain a nonzero coefficient with adjacent entries $[h,0]$, $h\ge2$.
+
+The composition with adjacent entries $[1,h-1]$ has support size $M+1$ and hence zero coefficient. A source with both entries positive also has support size $M+1$. The source $[0,h]$ goes only to $[h,0]$. The remaining source $[h,0]$ contributes a nonzero multiple by Lemma~\ref{lem:direct-exchange} and $c\notin\Z$. This is impossible. The linear functional extracting the coefficient of a fixed binary composition is therefore injective on the common fixed subspace.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{ADS2026} D. Adamovi\'c, X. Dai and K. Sun, \emph{Classification of quasi-lisse simple affine vertex algebras}, preprint, \href{https://arxiv.org/abs/2611.12723}{arXiv:2611.12723}, 2026.
+\bibitem{ArakawaCritical} T. Arakawa, \emph{$W$-algebras at the critical level}, \href{https://arxiv.org/abs/1111.6329}{arXiv:1111.6329}.
+\bibitem{Arakawa2015} T. Arakawa, \emph{Associated varieties of modules over Kac--Moody algebras and $C_2$-cofiniteness of $W$-algebras}, Int. Math. Res. Not. IMRN (2015), 11605--11666.
+\bibitem{AJM2021} T. Arakawa, C. Jiang and A. Moreau, \emph{Simplicity of vacuum modules and associated varieties}, J. \`Ec. polytech. Math. \textbf{8} (2021), 169--191, \href{https://doi.org/10.5802/jep.144}{doi:10.5802/jep.144}.
+\bibitem{AM2017} T. Arakawa and A. Moreau, \emph{Sheets and associated varieties of affine vertex algebras}, Adv. Math. \textbf{320} (2017), 157--209.
+\bibitem{AM2020} T. Arakawa and A. Moreau, \emph{Corrigendum to ``Sheets and associated varieties of affine vertex algebras''}, Adv. Math. \textbf{372} (2020), 107302.
+
+\bibitem{BGS} C. Berkesch Zamaere, S. Griffeth and S. V. Sam, \emph{Jack polynomials as fractional quantum Hall states and the Betti numbers of the $(k+1)$-equals ideal}, \href{https://arxiv.org/abs/1303.4126}{arXiv:1303.4126}.
+
+\bibitem{ES2009} P. Etingof and E. Stoica, with an appendix by S. Griffeth, \emph{Unitary representations of rational Cherednik algebras}, Represent. Theory \textbf{13} (2009), 349--370.
+\bibitem{Fasquel2022} J. Fasquel, \emph{Geometry and new rational W-algebras}, Ph.D. thesis, Universit\'e de Lille, 2022.
+\bibitem{FG2004} E. Frenkel and D. Gaitsgory, \emph{$D$-modules on the affine Grassmannian and representations of affine Kac--Moody algebras}, Duke Math. J. \textbf{125} (2004), 279--327.
+\bibitem{FW2008} P. J. Forrester and S. O. Warnaar, \emph{The importance of the Selberg integral}, Bull. Amer. Math. Soc. (N.S.) \textbf{45} (2008), 489--534.
+\bibitem{GK2007} M. Gorelik and V. Kac, \emph{On simplicity of vacuum modules}, Adv. Math. \textbf{211} (2007), 621--677.
+\bibitem{JS2025} C. Jiang and J. Song, \emph{Associated varieties of simple affine VOAs $L_k(sl_3)$ and $W$-algebras $W_k(sl_3,f)$}, Comm. Math. Phys. \textbf{406} (2025), article 104, \href{https://arxiv.org/abs/2409.03552}{arXiv:2409.03552}.
+\bibitem{Jin2026} S. Jin, \emph{Maximal ideals of affine vertex algebras in type A at all levels}, preprint, \href{https://arxiv.org/abs/2612.08670v1}{arXiv:2612.08670v1}, 2026.
+\bibitem{Kohno2012} T. Kohno, \emph{Homological representations of braid groups and KZ connections}, J. Singul. \textbf{5} (2012), 94--108, \href{https://doi.org/10.5427/jsing.2012.5g}{doi:10.5427/jsing.2012.5g}.
+\bibitem{Martel2022} J. Martel, \emph{A homological model for $U_q\mathfrak{sl}(2)$ Verma-modules and their braid representations}, Geom. Topol. \textbf{26} (2022), 1225--1289, \href{https://arxiv.org/abs/2002.08785}{arXiv:2002.08785}.
+\bibitem{SV1990} V. V. Schechtman and A. N. Varchenko, \emph{Hypergeometric solutions of Knizhnik--Zamolodchikov equations}, Lett. Math. Phys. \textbf{20} (1990), 279--283, \href{https://doi.org/10.1007/BF00626523}{doi:10.1007/BF00626523}.
+\bibitem{SV1991} V. V. Schechtman and A. N. Varchenko, \emph{Arrangements of hyperplanes and Lie algebra homology}, Invent. Math. \textbf{106} (1991), 139--194, \href{https://doi.org/10.1007/BF01243909}{doi:10.1007/BF01243909}.
+\bibitem{SYZ2025} P. Shan, W. Yan and Q. Zhao, \emph{Cyclotomic level maps and associated varieties of simple affine vertex algebras}, preprint, \href{https://arxiv.org/abs/2507.09254}{arXiv:2507.09254}, 2025.
+\bibitem{SYZ2026} P. Shan, W. Yan and Q. Zhao, \emph{Associated varieties of simple affine vertex algebras at rational levels}, preprint, \href{https://arxiv.org/abs/2606.08990v2}{arXiv:2606.08990v2}, 2026.
+
+\enlargethispage{3\baselineskip}
+\end{thebibliography}
+\end{document}
