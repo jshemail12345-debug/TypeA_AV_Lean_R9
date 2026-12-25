@@ -1,0 +1,9 @@
+import AVCheck.CertificateR9
+#check AVCheck.ActualMainKernelCertificate.actualPeriodExistence
+#check AVCheck.ActualMainKernelCertificate.polynomial_uniqueness
+#check AVCheck.ActualMainKernelCertificate.actual_high_symbol_identification
+#check AVCheck.ActualMainKernelCertificate.nonadmissible_associated_variety
+#check AVCheck.ActualMainKernelCertificate.main_all_levels
+#check AVCheck.ActualMainKernelCertificate.nonadmissible_nilpotent_intersection
+#check AVCheck.ActualMainKernelCertificate.all_rational_ds_nonzero
+#check AVCheck.ActualMainKernelCertificate.all_rational_principal_ds_nonzero

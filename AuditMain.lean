@@ -1,0 +1,9 @@
+import AVCheck.CertificateR9
+#print axioms AVCheck.ActualMainKernelCertificate.actualPeriodExistence
+#print axioms AVCheck.ActualMainKernelCertificate.polynomial_uniqueness
+#print axioms AVCheck.ActualMainKernelCertificate.actual_high_symbol_identification
+#print axioms AVCheck.ActualMainKernelCertificate.nonadmissible_associated_variety
+#print axioms AVCheck.ActualMainKernelCertificate.main_all_levels
+#print axioms AVCheck.ActualMainKernelCertificate.nonadmissible_nilpotent_intersection
+#print axioms AVCheck.ActualMainKernelCertificate.all_rational_ds_nonzero
+#print axioms AVCheck.ActualMainKernelCertificate.all_rational_principal_ds_nonzero
